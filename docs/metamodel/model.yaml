@@ -1,0 +1,104 @@
+# 自己記述の実験。records の各項目は record、各フィールドは field として検査する。
+records:
+  - name: record
+    fields:
+      - {name: name, type: text}
+      - {name: fields, type: field, many: true}
+  - name: field
+    fields:
+      - {name: name, type: text}
+      - {name: type, type: text}
+      - {name: many, type: boolean, optional: true}
+      - {name: optional, type: boolean, optional: true}
+  - name: kind
+    fields:
+      - {name: name, type: text}
+      - {name: label, type: text}
+  - name: relation
+    fields:
+      - {name: name, type: text}
+      - {name: label, type: text}
+      - {name: source, type: text, many: true}
+      - {name: target, type: text, many: true}
+  - name: element
+    fields:
+      - {name: id, type: text}
+      - {name: kind, type: text}
+      - {name: domain, type: text}
+      - {name: decision, type: text}
+      - {name: relationships, type: edge, many: true, optional: true}
+  - name: edge
+    fields:
+      - {name: type, type: text}
+      - {name: target, type: text}
+
+  - name: paths
+    fields:
+      - {name: docs, type: text, optional: true}
+      - {name: elastica, type: text, optional: true}
+  - name: issue
+    fields:
+      - {name: id, type: text}
+      - {name: kind, type: text}
+      - {name: status, type: text}
+      - {name: priority, type: text, optional: true}
+      - {name: targets, type: text, many: true}
+      - {name: decisions, type: issue_decision, many: true, optional: true}
+      - {name: retirements, type: retirement, many: true, optional: true}
+  - name: retirement
+    fields:
+      - {name: id, type: text}
+      - {name: retired_at, type: text}
+      - {name: reason, type: text}
+      - {name: revision, type: text}
+      - {name: replaced_by, type: text, many: true}
+  - name: issue_decision
+    fields:
+      - {name: key, type: text}
+      - {name: targets, type: text, many: true}
+      - {name: revision, type: text}
+      - {name: base, type: text, optional: true}
+      - {name: scope, type: text}
+      - {name: outcome, type: text}
+      - {name: reason, type: text}
+  - name: solum
+    fields:
+      - {name: id, type: text}
+      - {name: uses, type: text, many: true}
+  - name: radix_reference
+    fields:
+      - {name: id, type: text}
+      - {name: section, type: text}
+      - {name: specs, type: text, many: true, optional: true}
+  - name: rule_source
+    fields:
+      - {name: repository, type: text}
+      - {name: revision, type: text}
+      - {name: rules, type: inherited_rule, many: true}
+  - name: inherited_rule
+    fields:
+      - {name: target, type: text}
+      - {name: path, type: text}
+      - {name: section, type: text, optional: true}
+      - {name: changes, type: local_change, many: true}
+  - name: local_change
+    fields:
+      - {name: summary, type: text}
+      - {name: reason, type: text}
+
+kinds:
+  - {name: task, label: 業務タスク}
+  - {name: function, label: 機能}
+  - {name: data, label: データ}
+  - {name: rule, label: ルール}
+  - {name: criterion, label: 確認条件}
+
+relations:
+  - {name: realizes, label: 実現する, source: [function], target: [task]}
+  - {name: reads, label: 入力として読む, source: [task, function], target: [data]}
+  - {name: applies, label: 判定に使う, source: [function], target: [rule]}
+  - {name: produces, label: 生成する, source: [task, function], target: [data]}
+  - {name: references, label: 記録を参照する, source: [data], target: [data]}
+  - {name: specifies, label: 期待を具体化する, source: [criterion], target: [task, function, data, rule]}
+
+decisions: [proposed, accepted, needs_review]

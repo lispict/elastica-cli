@@ -1,0 +1,10 @@
+実装初稿 e069c8c18687cda875b03abb2393895540c72aa6 experiments/go（静的推定、未実行）
+check-refs ROOT の読み取りは変更なし。成功 stdout JSON・0。main.go:363-445 load/check/run、project.go:96-137 newSnapshot。
+引数なし（ROOTのみ）/ --details：PROJECT.md・モデル・仕様を検査。scope=spec_model、specs、relations、警告時 warnings。後者は graph 付き。
+以下4種は先にプロジェクト全体を検査。output.go:90-203 countsJSON/history/issuesJSON/review/runProject。
+--project：仕様・関係・課題・判断・規約・継承等の件数。
+--issues：closed 以外。--history ID：自IDまたは targets 一致、保管済みも含む。いずれも path 付き配列、該当なしは []・0。
+--review ISSUE KEY REVISION：accepted・版一致・廃止対象なしなら issue/key/revision/targets/scope。失敗は UNKNOWN_ISSUE/MISSING_DECISION/NOT_ACCEPTED/REVISION_MISMATCH/RETIRED_TARGET。
+共通：用法違反は stderr Usage・2。単独引数は archive を除き ROOT 扱い。読取検査失敗は stderr 診断JSON・1。stdout 書込失敗・短書込は全形式で IO_ERROR・1（部分出力の可能性）。main.go:397-445 Write/fail/run。
+check-refs archive ISSUE_ID --dry-run [--json]：ROOT 指定なし。空白のみ・先頭ハイフン不可。現在地に .git、Git追跡＋無視対象外の未追跡から選択、全体とのID・廃止台帳照合。closed を docs設定先/archive/issues/UTC年/同名へ仮移動。宛先、リンク、履歴、入力再読等を検査。メモリ上のみ、移動・書換なし。stdout テキスト（--json はJSON）、planned/already_archived は0、未知・未終了・衝突・入力変化等 blocked は1（stderr 診断とは別）。archive.go:81-139 worktree、199-324 verifyProject/plan、371-390 archive。
+再実行候補：experiments/go で go test -count=1 -run '^Test(CLIOutput|Archive|HistoryAndReview|ArchivedIssues|IssueListIsKeptInFileOrder|Diagnostics|NoInputs|ForwardAndCustomPath)' .

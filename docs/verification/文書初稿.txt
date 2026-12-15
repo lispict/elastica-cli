@@ -1,0 +1,10 @@
+e069c8c18687cda875b03abb2393895540c72aa6 文書側初稿
+R=README.md「Go で仕様モデルを検査する」「Go でプロジェクト全体を検査する」、A=同「完了した Issue の保管を試算する」＋docs/notes/archive-dry-run.md（操作案）。実装確認なし。
+R 共通：check-refs <対象ルート> [操作]。成功0 stdout JSON、検査失敗1 stderr JSON診断（行0は位置不明）、引数エラー2。履歴移動なし。読み取り全般の無書込保証、引数エラーの出力形式は不明。全操作でstdout書込エラー受領時は1 stderr JSON IO_ERROR、stdoutは部分出力の可能性。
+R 無指定：PROJECT.md、paths.docs配下のmodel/domains両定義・仕様を検査しspec_model件数。--detailsはここだけ定義位置と関係を追加。関係重複は警告し一度集計。構造異常は初件停止、関係違反はedge・additional。
+R --project：上記に設定・廃止台帳・作業/保管Issue・規約・ID重複の検査を追加。集計は現行solums、旧habitats。以下3操作も先に全件検査。
+R --issues：closed以外。両置き場が空・未作成なら0件、文書ルート欠落は失敗。空のJSON形は不明。
+R --history <Issueまたは仕様ID>：終了分を含む関連記録。未知IDと既知で履歴なしの区別・終了値は不明。
+R --review <Issue ID> <判断キー> <版>：手元で採用かつ版完全一致の範囲のみ。未知Issue、判断なし、不採用、版違い、廃止対象は拒否。Git実在確認・差分抽出・実装許可なし。
+A archive <完全Issue ID一つ> --dry-run [--json]：Gitとプロジェクトのルートが一致する場所で未コミット分込み。作業側closedを開始UTC年のarchive/issues/<年>/元名へ仮移動し、相対リンク置換・前後全件照合・入力再確認。既存保管文書は変更せず確認済みの対象宛相対インラインリンクは警告。成功失敗とも永続書込なし、ロックなし。
+A 通常表示とJSONは同一計画。有効引数の--jsonはstdoutに1オブジェクト。0 planned（置換0件も可）/already_archived（旧位置維持）。1 blocked（未知・未完了・衝突・参照不確定・再編集等）はchanges空。2 引数不正はstderr使い方、stdout空。非JSON停止時の出力先の明示は確認できず。
